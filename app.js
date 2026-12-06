@@ -1,4 +1,4 @@
-import { numbers, segments, newGame, throwDart, undo, submitTotal, possibleFinish, checkout } from './game.js';
+import { numbers, segments, newGame, throwDart, undo, submitTotal, possibleFinish, checkout, dartAtPoint } from './game.js';
 
 const translations = {
   en: {
@@ -7,8 +7,8 @@ const translations = {
     double: 'Double out', doubleDesc: 'Finish on a double or bull.', straight: 'Straight out', straightDesc: 'Finish on any segment.',
     players: 'PLAYERS', player: 'Player', playerCount: 'HOW MANY PLAYERS?', start: 'Start game', resume: 'Resume game',
     rules: 'Rules', language: 'Language', lightMode: 'Light', darkMode: 'Dark', switchLight: 'Switch to light mode', switchDark: 'Switch to dark mode', gameOn: 'GAME ON', turn: "'s turn", target: 'TARGET', left: 'LEFT', upNext: 'UP NEXT', throwing: 'THROWING',
-    darts: 'THIS VISIT', dart: 'Dart', checkout: 'CHECKOUT', noCheckout: 'No checkout with darts remaining', board: 'Dartboard', total: 'Enter total',
-    boardHelp: 'Tap where your dart landed', precision: 'Or choose a number and segment', number: 'Number', single: 'Single', doubleSegment: 'Double', triple: 'Triple', miss: 'Miss', outer: 'Outer bull', bull: 'Bull', undo: 'Undo', newGame: 'New game',
+    darts: 'THIS VISIT', dart: 'Dart', checkout: 'CHECKOUT', noCheckout: 'No checkout with darts remaining', noCheckoutCompact: 'No checkout', board: 'Dartboard', total: 'Enter total',
+    boardHelp: 'Press, slide to aim, release to score', release: 'Release to score', cancelAim: 'Outside board · release to cancel', precision: 'Or choose a number and segment', number: 'Number', single: 'Single', doubleSegment: 'Double', triple: 'Triple', miss: 'Miss', outer: 'Outer bull', bull: 'Bull', undo: 'Undo', newGame: 'New game',
     totalLabel: 'Visit total', totalHelp: 'Enter the total of up to three darts.', save: 'Save score', finalDart: 'Final dart',
     chooseFinal: 'Select the final dart', finalHelp: 'Which segment did the last dart land in?', bust: 'Bust! The visit does not count.',
     won: 'wins!', soloWon: 'Completed!', playAgain: 'Play again', error: 'Enter a possible score and, for a checkout, a valid winning dart.',
@@ -24,8 +24,8 @@ const translations = {
     double: 'Double out', doubleDesc: 'Eindig op een dubbel of bull.', straight: 'Straight out', straightDesc: 'Eindig op elk willekeurig vak.',
     players: 'SPELERS', player: 'Speler', playerCount: 'HOEVEEL SPELERS?', start: 'Start spel', resume: 'Spel hervatten',
     rules: 'Spelregels', language: 'Taal', lightMode: 'Licht', darkMode: 'Donker', switchLight: 'Schakel naar lichte weergave', switchDark: 'Schakel naar donkere weergave', gameOn: 'SPEL BEZIG', turn: ' is aan de beurt', target: 'DOEL', left: 'OVER', upNext: 'VOLGENDE', throwing: 'AAN DE BEURT',
-    darts: 'DEZE BEURT', dart: 'Pijl', checkout: 'UITGOOIEN', noCheckout: 'Niet uit te gooien met resterende pijlen', board: 'Dartbord', total: 'Totaal invoeren',
-    boardHelp: 'Tik waar je pijl terechtkwam', precision: 'Of kies een nummer en vak', number: 'Nummer', single: 'Enkel', doubleSegment: 'Dubbel', triple: 'Triple', miss: 'Mis', outer: 'Buitenste bull', bull: 'Bull', undo: 'Ongedaan maken', newGame: 'Nieuw spel',
+    darts: 'DEZE BEURT', dart: 'Pijl', checkout: 'UITGOOIEN', noCheckout: 'Niet uit te gooien met resterende pijlen', noCheckoutCompact: 'Niet uit te gooien', board: 'Dartbord', total: 'Totaal invoeren',
+    boardHelp: 'Druk, schuif om te richten, laat los voor je score', release: 'Laat los voor je score', cancelAim: 'Buiten bord · laat los om te annuleren', precision: 'Of kies een nummer en vak', number: 'Nummer', single: 'Enkel', doubleSegment: 'Dubbel', triple: 'Triple', miss: 'Mis', outer: 'Buitenste bull', bull: 'Bull', undo: 'Ongedaan maken', newGame: 'Nieuw spel',
     totalLabel: 'Beurttotaal', totalHelp: 'Voer het totaal van maximaal drie pijlen in.', save: 'Score opslaan', finalDart: 'Laatste pijl',
     chooseFinal: 'Kies de laatste pijl', finalHelp: 'In welk vak kwam de laatste pijl terecht?', bust: 'Bust! De beurt telt niet mee.',
     won: 'wint!', soloWon: 'Voltooid!', playAgain: 'Opnieuw spelen', error: 'Voer een mogelijke score in en kies bij uitgooien een geldige laatste pijl.',
@@ -135,7 +135,7 @@ function gameView() {
   return `<main class="game"><div class="game-heading"><div><span class="eyebrow"><span class="status-dot"></span> ${t('gameOn')} · ${game.mode === 'around' ? t('around') : game.mode}</span><h1>${finished ? `${escape(game.players[game.winner].name)} ${game.players.length === 1 ? t('soloWon') : t('won')}` : `${escape(current.name)}${t('turn')}`}</h1></div><div class="game-actions"><button class="outline" data-action="undo" ${game.history.length ? '' : 'disabled'}>↶ <span>${t('undo')}</span></button><button class="outline" data-action="new">${t('newGame')}</button></div></div>
     <div class="game-summary"><div class="score-grid" style="--players:${game.players.length}">${scoreCards}</div>
     ${!finished ? `<div class="panel-top" aria-live="polite"><div class="visit"><span class="section-label">${t('darts')}</span><div class="dart-slots">${[0, 1, 2].map(i => `<div class="dart-slot ${game.darts[i] ? 'filled' : ''}" aria-label="${t('dart')} ${i + 1}: ${escape(game.darts[i] || '—')}"><strong>${escape(game.darts[i] || '—')}</strong></div>`).join('')}</div></div>
-      ${game.mode !== 'around' ? `<div class="checkout"><span class="section-label">${t('checkout')}</span><strong>${route ? route.join(' · ') : '—'}</strong>${!route ? `<small>${t('noCheckout')}</small>` : ''}</div>` : `<div class="checkout"><span class="section-label">${t('target')}</span><strong>${current.score}</strong></div>`}</div>` : ''}</div>
+      ${game.mode !== 'around' ? `<div class="checkout"><span class="section-label">${t('checkout')}</span><strong>${route ? route.join(' · ') : '—'}</strong>${!route ? `<small title="${t('noCheckout')}">${t('noCheckoutCompact')}</small>` : ''}</div>` : `<div class="checkout"><span class="section-label">${t('target')}</span><strong>${current.score}</strong></div>`}</div>` : ''}</div>
     ${game.notice === 'bust' ? `<div class="notice" role="status">${t('bust')}</div>` : ''}
     ${finished ? `<div class="winner-panel"><span>✳</span><h2>${escape(game.players[game.winner].name)} ${game.players.length === 1 ? t('soloWon') : t('won')}</h2><button class="primary" data-action="new">${t('playAgain')} →</button></div>` : `<div class="play-layout"><section class="throw-panel">
       <div class="input-tabs"><button data-input="board" class="${inputMode === 'board' ? 'active' : ''}">${t('board')}</button>${game.mode !== 'around' && game.darts.length === 0 ? `<button data-input="total" class="${inputMode === 'total' ? 'active' : ''}">${t('total')}</button>` : ''}</div>
@@ -145,7 +145,9 @@ function gameView() {
 }
 
 function render() {
+  clearAim();
   document.documentElement.lang = language;
+  document.body.classList.toggle('playing', screen === 'game' && game.winner === null);
   app.innerHTML = `${header()}${storageError ? `<div class="storage-warning" role="alert">${t('storageError')}</div>` : ''}${screen === 'setup' ? setup() : gameView()}${rules()}`;
   applyTheme();
 }
@@ -220,7 +222,80 @@ function activate(target) {
   }
   render();
 }
-app.addEventListener('click', event => activate(event.target));
+let aim = null;
+
+function clearAim() {
+  if (!aim) return;
+  aim.preview.remove();
+  aim.board.querySelectorAll('.aimed').forEach(segment => segment.classList.remove('aimed'));
+  const { board, pointerId } = aim;
+  aim = null;
+  if (board.hasPointerCapture(pointerId)) board.releasePointerCapture(pointerId);
+}
+
+function updateAim(event) {
+  const matrix = aim.board.getScreenCTM();
+  if (!matrix) { clearAim(); return; }
+  const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+  aim.dart = dartAtPoint(point.x, point.y);
+  aim.board.querySelectorAll('[data-dart]').forEach(segment => segment.classList.toggle('aimed', segment.dataset.dart === aim.dart?.label));
+  aim.lens.setAttribute('viewBox', `${point.x - 25} ${point.y - 25} 50 50`);
+  aim.label.textContent = aim.dart ? `${aim.dart.label} · ${aim.dart.score}` : '—';
+  aim.hint.textContent = t(aim.dart ? 'release' : 'cancelAim');
+  const width = aim.preview.offsetWidth;
+  const height = aim.preview.offsetHeight;
+  const left = Math.max(8, Math.min(event.clientX - width / 2, innerWidth - width - 8));
+  // Keep the magnifier above the finger, or beside it near the top edge.
+  const above = event.clientY - height - 35;
+  const top = above >= 8 ? above : Math.max(8, Math.min(event.clientY + 35, innerHeight - height - 8));
+  aim.preview.style.left = `${left}px`;
+  aim.preview.style.top = `${top}px`;
+}
+
+app.addEventListener('pointerdown', event => {
+  const board = event.target.closest('.board-stage .dartboard');
+  if (!board || aim || !event.isPrimary || event.button !== 0) return;
+  event.preventDefault();
+  const preview = document.createElement('div');
+  preview.className = 'aim-preview';
+  preview.setAttribute('aria-hidden', 'true');
+  const lens = board.cloneNode(true);
+  lens.removeAttribute('class');
+  lens.querySelectorAll('[data-dart]').forEach(segment => {
+    segment.removeAttribute('data-dart');
+    segment.removeAttribute('tabindex');
+    segment.removeAttribute('role');
+  });
+  preview.append(lens);
+  const label = document.createElement('strong');
+  const hint = document.createElement('small');
+  preview.append(label, hint);
+  document.body.append(preview);
+  aim = { board, pointerId: event.pointerId, preview, lens, label, hint, dart: null };
+  board.setPointerCapture(event.pointerId);
+  updateAim(event);
+});
+
+app.addEventListener('pointermove', event => {
+  if (aim && event.pointerId === aim.pointerId) updateAim(event);
+});
+app.addEventListener('pointerup', event => {
+  if (!aim || event.pointerId !== aim.pointerId) return;
+  updateAim(event);
+  const dart = aim?.dart;
+  clearAim();
+  if (dart) { throwDart(game, dart); persist(); render(); }
+});
+app.addEventListener('pointercancel', event => {
+  if (aim && event.pointerId === aim.pointerId) clearAim();
+});
+app.addEventListener('lostpointercapture', event => {
+  if (aim && event.pointerId === aim.pointerId) clearAim();
+});
+window.addEventListener('resize', clearAim);
+app.addEventListener('click', event => {
+  if (!event.target.closest('.board-stage .dartboard')) activate(event.target);
+});
 app.addEventListener('keydown', event => {
   if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('svg [data-dart]')) {
     event.preventDefault();

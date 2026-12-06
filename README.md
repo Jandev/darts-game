@@ -6,7 +6,7 @@ The app follows the device's light or dark appearance until a theme is selected 
 
 Enter individual darts on the board or a complete visit total in an 01 game. Checkout suggestions update after each dart. Undo corrects mistakes, and an unfinished game is saved on the current device.
 
-The enlarged dartboard sits on the left in landscape and above the touch controls in portrait. Scores, the current visit and checkout suggestions stay visible in a compact sticky strip.
+The dartboard fits the available screen space, on the left in landscape and above the touch controls in portrait. Scores, the current visit and checkout suggestions remain visible above it. Press and slide on the board to see a magnified selection, then release to record the dart. Releasing outside the scoring area cancels the selection; use the Miss button for a missed dart.
 
 ## Run locally
 

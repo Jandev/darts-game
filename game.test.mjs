@@ -1,9 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newGame, segments, throwDart, undo, submitTotal, checkout } from './game.js';
+import { newGame, segments, throwDart, undo, submitTotal, checkout, dartAtPoint, numbers } from './game.js';
 
 const dart = label => segments.find(segment => segment.label === label);
 
+test('board hit testing distinguishes rings, bull and outside the scoring area', () => {
+  assert.equal(dartAtPoint(200, 200).label, 'BULL');
+  assert.equal(dartAtPoint(200, 188).label, '25');
+  assert.equal(dartAtPoint(200, 150).label, 'S20');
+  assert.equal(dartAtPoint(200, 108).label, 'T20');
+  assert.equal(dartAtPoint(200, 40).label, 'D20');
+  assert.equal(dartAtPoint(200, 30), null);
+  assert.equal(dartAtPoint(NaN, 200), null);
+  for (const [index, number] of numbers.entries()) {
+    const angle = index * 18 * Math.PI / 180;
+    assert.equal(dartAtPoint(200 + 92 * Math.sin(angle), 200 - 92 * Math.cos(angle)).label, `T${number}`);
+  }
+  assert.equal(dartAtPoint(200, 114).label, 'T20');
+  assert.equal(dartAtPoint(200, 101).label, 'S20');
+  assert.equal(dartAtPoint(200, 49).label, 'D20');
+});
 test('a visit bust restores its starting score and passes the turn', () => {
   const game = newGame('301', ['A', 'B']);
   game.players[0].score = game.startScore = 40;

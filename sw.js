@@ -1,4 +1,4 @@
-const CACHE = 'oche-v4';
+const CACHE = 'oche-v5';
 const FILES = ['./', './index.html', './style.css', './app.js', './game.js', './manifest.webmanifest', './favicon.svg', './favicon.png', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {

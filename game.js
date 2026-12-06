@@ -10,6 +10,18 @@ export const segments = [
   { number: 0, multiplier: 0, score: 0, label: 'MISS' }
 ];
 
+export function dartAtPoint(x, y) {
+  const dx = x - 200, dy = y - 200;
+  const radius = Math.hypot(dx, dy);
+  if (!Number.isFinite(radius) || radius > 164) return null;
+  if (radius <= 8) return segments.find(dart => dart.label === 'BULL');
+  if (radius <= 16) return segments.find(dart => dart.label === '25');
+  const angle = Math.atan2(dx, -dy) * 180 / Math.PI;
+  const number = numbers[(Math.floor((angle + 9) / 18) + 20) % 20];
+  const multiplier = radius >= 151 ? 2 : radius >= 86 && radius < 99 ? 3 : 1;
+  return segments.find(dart => dart.number === number && dart.multiplier === multiplier);
+}
+
 export function newGame(mode, names, finish = 'double') {
   return {
     mode, finish,
