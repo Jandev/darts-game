@@ -6,6 +6,8 @@ The app follows the device's light or dark appearance until a theme is selected 
 
 Enter individual darts on the board or a complete visit total in an 01 game. Checkout suggestions update after each dart. Undo corrects mistakes, and an unfinished game is saved on the current device.
 
+The enlarged dartboard sits on the left in landscape and above the touch controls in portrait. Scores, the current visit and checkout suggestions stay visible in a compact sticky strip.
+
 ## Run locally
 
 Serve this directory over HTTP, for example with `python3 -m http.server 8000`, and open <http://localhost:8000>. HTTPS (or localhost) is required for the service worker and installation. After the first online visit, the app can be used offline on the same device.

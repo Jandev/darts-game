@@ -28,7 +28,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir site
-          cp index.html style.css app.js game.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png site/
+          cp index.html style.css app.js game.js sw.js manifest.webmanifest favicon.svg favicon.png icon.svg icon-192.png icon-512.png site/
       - name: Get GitHub OIDC token
         id: idtoken
         uses: actions/github-script@v7

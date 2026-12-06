@@ -1,5 +1,5 @@
-const CACHE = 'oche-v2';
-const FILES = ['./', './index.html', './style.css', './app.js', './game.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'oche-v4';
+const FILES = ['./', './index.html', './style.css', './app.js', './game.js', './manifest.webmanifest', './favicon.svg', './favicon.png', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));

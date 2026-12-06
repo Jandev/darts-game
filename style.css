@@ -101,41 +101,43 @@ input::placeholder { color: var(--faint); opacity: 1; }
 .game-heading h1 { font-size: clamp(27px, 3.5vw, 39px); margin-bottom: 0; }
 .game-actions { display: flex; gap: 8px; }
 .outline { border: 1px solid var(--strong-border); color: var(--text); border-radius: 2px; background: var(--surface); min-height: 44px; padding: 10px 14px; white-space: nowrap; font-size: 12px; font-weight: 700; }
-.score-grid { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(var(--players), minmax(0, 1fr)); gap: 1px; padding: 5px; background: var(--header); border: 1px solid var(--strong-border); }
-.score-card { background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; min-width: 0; }
+.game-summary { position: sticky; top: 0; z-index: 2; background: var(--surface); border: 1px solid var(--strong-border); box-shadow: 0 3px 0 var(--border); }
+.score-grid { display: grid; grid-template-columns: repeat(var(--players), minmax(0, 1fr)); gap: 1px; padding: 3px; background: var(--header); }
+.score-card { background: var(--surface); border: 1px solid var(--border); padding: 8px 12px; min-width: 0; }
 .score-card.current { background: var(--selected); box-shadow: inset 0 4px 0 var(--accent); }
 .score-top { display: flex; align-items: center; gap: 8px; }
 .avatar { flex: none; display: grid; place-items: center; border: 1px solid var(--strong-border); color: var(--muted); width: 26px; height: 26px; font-size: 11px; font-weight: 700; }
 .player-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; font-size: 13px; }
 .playing-dot { margin: 0 0 0 auto; }
-.score-value { font: 700 44px Georgia, serif; letter-spacing: -1px; margin: 9px 0 3px; font-variant-numeric: tabular-nums; }
+.score-value { font: 700 32px Georgia, serif; letter-spacing: -1px; margin: 2px 0; font-variant-numeric: tabular-nums; }
 .score-caption { color: var(--muted); font-size: 10px; letter-spacing: 1px; font-weight: 700; }
 .score-caption span { color: var(--accent); }
 .notice, .storage-warning { background: #713e31; color: #fff5e8; padding: 12px 18px; margin: 14px 0; font-weight: 700; font-size: 13px; }
 .storage-warning { margin: 12px auto; max-width: 900px; }
 .play-layout { margin-top: 16px; }
-.throw-panel { padding: 22px; }
-.panel-top { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: start; }
-.dart-slots { display: flex; gap: 8px; margin-top: 10px; }
-.dart-slot { flex: 1; min-width: 0; max-width: 92px; background: var(--inset); border: 1px solid var(--border); padding: 9px; }
+.throw-panel { padding: 12px; }
+.panel-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 12px; }
+.visit { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dart-slots { display: flex; gap: 4px; }
+.dart-slot { min-width: 35px; background: var(--inset); border: 1px solid var(--border); padding: 5px; text-align: center; }
 .dart-slot.filled { border-color: var(--accent); }
 .dart-slot span { display: block; color: var(--muted); font-size: 10px; }
-.dart-slot strong { display: block; margin-top: 4px; font-size: 18px; }
-.checkout { border-left: 1px solid var(--border); padding-left: 25px; min-height: 72px; }
-.checkout strong { display: block; color: var(--accent); margin-top: 11px; font: 700 23px Georgia, serif; }
-.checkout small { display: block; font-size: 11px; }
-.input-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); margin-top: 20px; }
+.dart-slot strong { display: block; font-size: 14px; }
+.checkout { border-left: 1px solid var(--border); padding-left: 12px; }
+.checkout strong { display: block; color: var(--accent); margin-top: 3px; font: 700 19px Georgia, serif; }
+.checkout small { display: block; font-size: 10px; }
+.input-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
 .input-tabs button { background: none; color: var(--muted); border: 0; border-bottom: 3px solid transparent; padding: 12px 0; font-weight: 700; font-size: 13px; }
 .input-tabs button.active { color: var(--text); border-color: var(--accent); }
 .board-area { text-align: center; }
 .board-area p, .manual p { color: var(--muted); font-size: 12px; }
-.dartboard { display: block; width: min(100%, 400px); height: auto; margin: 4px auto; touch-action: manipulation; }
+.dartboard { display: block; width: min(100%, 620px); height: auto; margin: 0 auto; touch-action: manipulation; }
 .dartboard text { fill: #f3eee1; font: 600 13px system-ui, sans-serif; pointer-events: none; }
 .board-segment { stroke: #b6ab93; stroke-width: .8; cursor: pointer; }
 .board-segment:hover { filter: brightness(1.3); }
 .cream { fill: #efe7d2; } .black { fill: #252c27; } .red { fill: #b85849; } .green { fill: #428060; }
 .board-buttons, .precision { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-.board-buttons button, .precision button { min-height: 44px; padding: 0 14px; color: var(--text); background: var(--inset); border: 1px solid var(--strong-border); border-radius: 2px; font-size: 12px; font-weight: 700; }
+.board-buttons button, .precision button { min-height: 48px; padding: 0 14px; color: var(--text); background: var(--inset); border: 1px solid var(--strong-border); border-radius: 2px; font-size: 14px; font-weight: 700; }
 .precision select { width: 68px; padding: 9px; }
 .manual { max-width: 440px; padding: 25px 0 5px; margin: auto; }
 .manual label { margin-top: 16px; }
@@ -154,12 +156,12 @@ dialog h3 { margin: 24px 0 6px; }
 dialog p { color: var(--muted); font-size: 14px; line-height: 1.6; }
 .source { color: var(--accent); font-size: 13px; }
 @media (min-width: 800px) and (orientation: landscape) {
-  .throw-panel { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(320px, 1.2fr); gap: 0 30px; }
-  .panel-top { display: flex; flex-direction: column; grid-column: 1; grid-row: 1 / 4; }
-  .checkout { border-left: 0; border-top: 1px solid var(--border); padding: 20px 0 0; width: 100%; }
-  .input-tabs { grid-column: 2; grid-row: 1; margin-top: 0; }
-  .board-area, .manual { grid-column: 2; grid-row: 2; width: 100%; }
-  .dartboard { width: min(100%, 350px); }
+  .board-area { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: 24px; align-items: center; }
+  .board-buttons { flex-direction: column; }
+  .board-controls { padding: 16px; border-left: 1px solid var(--border); }
+  .precision { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .precision select { grid-column: 1 / -1; width: 100%; min-height: 48px; }
+  .precision button { padding: 0 4px; }
 }
 @media (max-width: 600px) {
   .topbar { min-height: 64px; padding: 0 14px; gap: 8px; }
@@ -174,11 +176,24 @@ dialog p { color: var(--muted); font-size: 14px; line-height: 1.6; }
   .game-option { min-height: 100px; }
   .game { padding: 24px 14px; }
   .game-heading { align-items: start; flex-wrap: wrap; }
-  .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .score-card { padding: 12px; }
-  .score-value { font-size: 34px; }
-  .throw-panel { padding: 16px; }
-  .panel-top { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .checkout { border-left: 0; border-top: 1px solid var(--border); padding: 14px 0 0; min-height: 0; }
-  .checkout strong { margin-top: 6px; }
+  .game { padding-inline: 6px; }
+  .game-heading { padding-inline: 8px; }
+  .score-card { padding: 6px; }
+  .score-top { gap: 4px; }
+  .avatar, .playing-dot { display: none; }
+  .player-name { font-size: 11px; }
+  .score-value { font-size: 27px; }
+  .score-caption { font-size: 8px; letter-spacing: .3px; }
+  .score-caption span { display: none; }
+  .score-card.current .player-name { color: var(--accent); }
+  .throw-panel { padding: 4px; }
+  .panel-top { gap: 8px; padding: 6px; }
+  .visit { display: block; }
+  .dart-slots { margin-top: 4px; }
+  .panel-top .section-label { font-size: 9px; letter-spacing: .8px; }
+  .checkout { padding-left: 8px; }
+  .checkout strong { font-size: 17px; }
+  .board-controls { padding: 4px 6px 10px; }
+  .precision { gap: 5px; }
+  .precision button { padding: 0 8px; }
 }
