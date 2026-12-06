@@ -14,6 +14,6 @@ When deploying changes to cached files, increment the cache version in `sw.js` s
 
 Run the scoring tests with `node --test game.test.mjs`.
 
-The GitHub Actions workflow runs the scoring tests and deploys the static files to Azure Static Web Apps on pushes to `main`.
+The GitHub Actions workflow runs the scoring tests and deploys the static files to Azure Static Web Apps on pushes to `main`. It can also be run manually from the Actions tab.
 
 The 01 rules follow the usual straight-in format; double out follows standard 501 bust and finishing rules. Around the board uses the house variant described in the app, ending at 20 without a bull.
